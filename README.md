@@ -1,21 +1,16 @@
-# JiuXiaoCheck iOS
+# JiuXiaoCheck — GitHub Actions unsigned IPA
 
-SwiftUI demo app. Its terminal and progress display are decorative simulations only; it does not inspect or modify iCloud, Apple IDs, Activation Lock, or device data.
+This repository configuration builds the SwiftUI app for a physical iOS device target with code signing disabled, then packages the `.app` into an `.ipa` archive.
 
-## Build with GitHub Actions
+## Build
+1. Create a GitHub repository and upload these files.
+2. Push to `main`/`master`, open a pull request, or run **Actions → Build unsigned IPA → Run workflow**.
+3. When the workflow succeeds, open the run and download the `JiuXiaoCheck-unsigned-IPA` artifact.
 
-1. Create a GitHub repository and push these files to `main` (or `master`).
-2. Open the repository's **Actions** tab.
-3. The `iOS Build` workflow runs on push, pull request, or manual dispatch.
-4. When it succeeds, open the workflow run and download the `JiuXiaoCheck-iOS-Simulator` artifact.
+## Important: unsigned IPA limitations
+- The generated IPA is **not signed** and cannot normally be installed or launched on an iPhone/iPad as-is.
+- It is an unsigned packaging artifact for later signing with a valid Apple Developer signing identity and provisioning profile.
+- No certificate, private key, provisioning profile, or Apple account credentials are included.
+- The app's existing SwiftUI behavior is a visual/demo effect; this workflow does not add iCloud or Activation Lock functionality.
 
-The artifact is a simulator `.app` bundle packaged as ZIP. It is not a signed IPA and cannot be installed directly on a physical iPhone. A device IPA requires Apple code-signing credentials and a provisioning profile.
-
-## Local build
-
-Install Xcode and XcodeGen, then run:
-
-```sh
-xcodegen generate
-xcodebuild -project JiuXiaoCheck.xcodeproj -scheme JiuXiaoCheck -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
-```
+The bundle identifier is currently `com.example.JiuXiaoCheck`. Change it in `project.yml` before signing for distribution.
