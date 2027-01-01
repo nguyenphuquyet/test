@@ -1,0 +1,22 @@
+name: JiuXiaoCheck
+options:
+  bundleIdPrefix: com.jiuxiao
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  JiuXiaoCheck:
+    type: application
+    platform: iOS
+    sources:
+      - path: .
+        includes:
+          - "*.swift"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jiuxiao.check
+        PRODUCT_NAME: JiuXiaoCheck
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "JiuXiaoCheck"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
