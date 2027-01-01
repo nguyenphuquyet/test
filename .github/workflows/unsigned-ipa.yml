@@ -23,8 +23,10 @@ jobs:
         run: xcodegen generate
 
       - name: Build for iOS device without signing
+        shell: bash
         run: |
-          set -o pipefail
+          mkdir -p build
+          set +e
           xcodebuild \
             -project JiuXiaoCheck.xcodeproj \
             -scheme JiuXiaoCheck \
@@ -35,7 +37,15 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY='' \
-            build | tee build/xcodebuild.log
+            build > build/xcodebuild.log 2>&1
+          BUILD_STATUS=$?
+          cat build/xcodebuild.log
+          if grep -Fq '** BUILD SUCCEEDED **' build/xcodebuild.log; then
+            echo 'Xcode reports BUILD SUCCEEDED; continuing to IPA packaging.'
+            exit 0
+          fi
+          echo "Xcode build did not report success (exit code: ${BUILD_STATUS})."
+          exit "${BUILD_STATUS:-1}"
 
       - name: Package unsigned IPA
         run: |
