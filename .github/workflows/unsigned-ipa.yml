@@ -25,16 +25,16 @@ jobs:
       - name: Build for iOS device without signing
         run: |
           set -o pipefail
-          xcodebuild \\
-            -project JiuXiaoCheck.xcodeproj \\
-            -scheme JiuXiaoCheck \\
-            -configuration Release \\
-            -sdk iphoneos \\
-            -destination 'generic/platform=iOS' \\
-            -derivedDataPath build/DerivedData \\
-            CODE_SIGNING_ALLOWED=NO \\
-            CODE_SIGNING_REQUIRED=NO \\
-            CODE_SIGN_IDENTITY='' \\
+          xcodebuild \
+            -project JiuXiaoCheck.xcodeproj \
+            -scheme JiuXiaoCheck \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY='' \
             build | tee build/xcodebuild.log
 
       - name: Package unsigned IPA
